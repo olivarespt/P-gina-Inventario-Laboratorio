@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { listar, crear, editar, borrar } from './api'
+import { disponibilidad } from './estados'
 
 const VACIO = {
   nombre: '',
@@ -27,6 +28,7 @@ const ESTADOS = ['Sin revisar', 'Operativo', 'En reparación', 'Dañado', 'De ba
 
 export default function Inventario() {
   const [equipos, setEquipos] = useState([])
+  const [prestamos, setPrestamos] = useState([])
   const [form, setForm] = useState(VACIO)
   const [editandoId, setEditandoId] = useState(null)
   const [busqueda, setBusqueda] = useState('')
@@ -35,8 +37,11 @@ export default function Inventario() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    listar('equipos')
-      .then(setEquipos)
+    Promise.all([listar('equipos'), listar('prestamos')])
+      .then(([listaEquipos, listaPrestamos]) => {
+        setEquipos(listaEquipos)
+        setPrestamos(listaPrestamos)
+      })
       .catch((e) => setError(e.message))
       .finally(() => setCargando(false))
   }, [])
@@ -100,7 +105,8 @@ export default function Inventario() {
 
   const texto = busqueda.trim().toLowerCase()
   const visibles = equipos.filter((x) =>
-    CAMPOS.some(([campo]) => String(x[campo]).toLowerCase().includes(texto)),
+    [...CAMPOS.map(([campo]) => x[campo]), disponibilidad(x, prestamos).texto]
+      .some((valor) => String(valor).toLowerCase().includes(texto)),
   )
 
   return (
@@ -132,19 +138,24 @@ export default function Inventario() {
           <thead>
             <tr>
               {CAMPOS.map(([campo, titulo]) => <th key={campo}>{titulo}</th>)}
+              <th>Disponibilidad</th>
               <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
-            {visibles.map((x) => (
-              <tr key={x.id}>
-                {CAMPOS.map(([campo]) => <td key={campo}>{x[campo]}</td>)}
-                <td className="acciones">
-                  <button className="secundario" onClick={() => empezarEdicion(x)}>Editar</button>
-                  <button className="peligro" onClick={() => eliminar(x)}>Eliminar</button>
-                </td>
-              </tr>
-            ))}
+            {visibles.map((x) => {
+              const uso = disponibilidad(x, prestamos)
+              return (
+                <tr key={x.id}>
+                  {CAMPOS.map(([campo]) => <td key={campo}>{x[campo]}</td>)}
+                  <td><span className={`etiqueta ${uso.color}`}>{uso.texto}</span></td>
+                  <td className="acciones">
+                    <button className="secundario" onClick={() => empezarEdicion(x)}>Editar</button>
+                    <button className="peligro" onClick={() => eliminar(x)}>Eliminar</button>
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
         {cargando && <p>Cargando…</p>}

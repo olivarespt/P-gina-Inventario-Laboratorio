@@ -43,3 +43,30 @@ button:disabled { opacity: 0.6; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e4e9ed; }
 .error { background: #fdecec; color: #8c1f1f; padding: 12px; border-radius: 6px; }
+
+/* Pestañas */
+.pestanas { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid #d9e0e6; }
+.pestanas button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: #52616e; padding: 10px 16px; }
+.pestanas .activa { color: #14606b; border-bottom-color: #14606b; font-weight: 600; }
+
+/* Etiquetas de estado */
+.etiqueta { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+.verde { background: #dcf3e3; color: #17603a; }
+.amarillo { background: #fdeebf; color: #6f4d00; }
+.rojo { background: #fbdcdc; color: #8c1f1f; }
+.azul { background: #dceafa; color: #1c4f82; }
+
+/* Tarjetas de préstamos */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.filtros input { flex: 1; min-width: 220px; }
+.prestamos { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.prestamo { display: flex; flex-direction: column; gap: 6px; border-left-width: 6px; }
+.prestamo header { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.prestamo header .etiqueta { white-space: nowrap; }
+.prestamo h3, .prestamo p { margin: 0; overflow-wrap: anywhere; }
+.prestamo .detalle { color: #52616e; font-size: 0.9rem; }
+.prestamo .acciones { margin-top: auto; padding-top: 8px; }
+.prestamo a { color: #14606b; }
+.borde-verde { border-left-color: #2f9e5f; }
+.borde-amarillo { border-left-color: #e0a100; }
+.borde-rojo { border-left-color: #c93a3a; }
