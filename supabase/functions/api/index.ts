@@ -134,7 +134,14 @@ async function manejar(req: Request): Promise<Response> {
   return Response.json({ error: "Método no permitido" }, { status: 405 });
 }
 
+// Contraseña compartida del laboratorio (va en el .env)
+const CLAVE = Deno.env.get("CLAVE_LAB");
+
 Deno.serve({ hostname: "127.0.0.1", port: 8000 }, async (req) => {
+  // Sin la contraseña correcta no se puede leer ni cambiar nada
+  if (!CLAVE || req.headers.get("x-clave") !== encodeURIComponent(CLAVE)) {
+    return Response.json({ error: "Contraseña incorrecta" }, { status: 401 });
+  }
   try {
     return await manejar(req);
   } catch (error) {
