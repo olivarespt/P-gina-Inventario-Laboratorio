@@ -34,7 +34,19 @@ const TABLAS: Record<string, { campos: string[]; leer: string }> = {
       "devuelto_el",
       "observaciones",
     ],
-    leer: "*, equipos(nombre, marca_modelo, numero_activo)",
+        leer: "*, equipos(nombre, marca_modelo, numero_activo)",
+  },
+  peticiones: {
+    campos: [
+      "articulo",
+      "cantidad",
+      "motivo",
+      "periodo",
+      "pedido_por",
+      "prioridad",
+      "completada_el",
+    ],
+    leer: "*",
   },
 };
 

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Inventario from './Inventario'
 import Prestamos from './Prestamos'
-
-const PESTANAS = { Inventario, Préstamos: Prestamos }
+import Peticiones from './Peticiones'
+const PESTANAS = { Inventario, Préstamos: Prestamos, Peticiones }
 
 export default function App() {
   const [actual, setActual] = useState('Inventario')

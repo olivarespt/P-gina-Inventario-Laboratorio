@@ -70,3 +70,4 @@ th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e4e9ed; 
 .borde-verde { border-left-color: #2f9e5f; }
 .borde-amarillo { border-left-color: #e0a100; }
 .borde-rojo { border-left-color: #c93a3a; }
+.gris { background: #e8ecef; color: #3d4a55; }
