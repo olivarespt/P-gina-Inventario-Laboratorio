@@ -134,10 +134,17 @@ async function manejar(req: Request): Promise<Response> {
   return Response.json({ error: "Método no permitido" }, { status: 405 });
 }
 
-// Contraseña compartida del laboratorio (va en el .env)
+// Contraseña compartida del laboratorio (va en el .env o en los secretos de Supabase)
 const CLAVE = Deno.env.get("CLAVE_LAB");
 
-Deno.serve({ hostname: "127.0.0.1", port: 8000 }, async (req) => {
+// Permite que la página en Vercel le hable a este backend
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "content-type, x-clave",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+};
+
+async function responder(req: Request): Promise<Response> {
   // Sin la contraseña correcta no se puede leer ni cambiar nada
   if (!CLAVE || req.headers.get("x-clave") !== encodeURIComponent(CLAVE)) {
     return Response.json({ error: "Contraseña incorrecta" }, { status: 401 });
@@ -151,4 +158,18 @@ Deno.serve({ hostname: "127.0.0.1", port: 8000 }, async (req) => {
     console.error(error);
     return Response.json({ error: "No se pudo completar la operación" }, { status: 500 });
   }
+}
+
+// En Supabase el puerto lo pone Supabase; en tu computador usa el 8000
+const opciones = Deno.env.get("SB_REGION") ? {} : { hostname: "127.0.0.1", port: 8000 };
+
+Deno.serve(opciones, async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: CORS });
+  }
+  const respuesta = await responder(req);
+  for (const [nombre, valor] of Object.entries(CORS)) {
+    respuesta.headers.set(nombre, valor);
+  }
+  return respuesta;
 });

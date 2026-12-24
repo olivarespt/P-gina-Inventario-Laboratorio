@@ -1,3 +1,5 @@
+// En tu computador usa el backend local; publicado, usa el de Supabase
+const API = import.meta.env.VITE_API_URL ?? '/api'
 const GUARDADA = 'clave-lab'
 
 // La contraseña se recuerda en este navegador para no pedirla cada vez
@@ -24,7 +26,7 @@ export function cambiarClave(nueva) {
 }
 
 async function pedir(ruta, metodo = 'GET', datos) {
-  const respuesta = await fetch(`/api/${ruta}`, {
+    const respuesta = await fetch(`${API}/${ruta}`, {
     method: metodo,
     headers: {
       'Content-Type': 'application/json',
